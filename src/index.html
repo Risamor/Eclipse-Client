@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090d">
+  <title>Eclipse Client</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><img src="assets/eclipse-icon-source.png" alt="Eclipse"></div>
+    <div class="side-line"></div>
+    <div class="side-caption">CLIENT<br>LAUNCHER</div>
+    <div class="sidebar-bottom"><span class="sidebar-version">v0.1.0</span><span class="sidebar-mark">EC</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <img class="wordmark" src="assets/eclipse-wordmark.png" alt="Eclipse Client">
+      <div class="topbar-right"><span class="secure-dot"></span><span id="account-label">PERFIL ECLIPSE</span><button class="top-button" id="home-open">INICIO</button><span class="top-separator"></span><button class="top-button" id="settings-open">AJUSTES</button></div>
+    </header>
+    <section class="hero" id="home-view">
+      <div class="hero-copy">
+        <div class="overline"><span class="overline-rule"></span> LA AVENTURA TE ESPERA</div>
+        <h1>Un universo<br>por <span>descubrir.</span></h1>
+        <p class="lead">Entra al servidor con todo lo necesario, instalado y actualizado desde un solo lugar.</p>
+        <div class="server-state"><span class="state-icon">✦</span><div><small>ESTADO DEL MODPACK</small><strong id="pack-status">En preparación</strong></div><span class="state-tag" id="pack-tag">PRÓXIMAMENTE</span></div>
+        <div class="primary-row"><button class="primary-button" id="main-action" disabled><span id="action-icon">↓</span><span id="action-label">DESCARGA PRÓXIMAMENTE</span><span class="button-arrow">↗</span></button><span class="button-hint" id="action-hint">Estamos preparando el paquete del servidor.</span></div>
+        <div class="requirements"><span><i></i> Windows</span><span><i></i> Instalación automática</span><span><i></i> Actualizaciones del modpack</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><div class="visual-vignette"></div><div class="visual-caption"><span>01 / ECLIPSE CLIENT</span><span>PREPARADO PARA JUGAR JUNTOS</span></div></div>
+      <div class="version-card"><div class="card-top"><span>ESTADO DEL CLIENTE</span><span class="card-spark">✦</span></div><div class="card-state"><span class="ring"><i></i></span><div><strong id="client-state">Preparando integración</strong><small>New Game 2 · Forge</small></div></div><div class="card-divider"></div><div class="card-info"><span>VERSIÓN DEL PAQUETE</span><b id="pack-version">43.3.0</b></div><div class="card-info"><span>VERSIÓN DE MINECRAFT</span><b>1.20.1</b></div></div>
+    </section>
+    <section class="settings-view" id="settings-view" hidden><div class="settings-heading"><div><p class="overline"><span class="overline-rule"></span> PERSONALIZA TU EXPERIENCIA</p><h1>Ajustes<span>.</span></h1></div><p>Configura Eclipse Client y el inicio de Minecraft.</p></div><div class="settings-grid"><article class="setting-card account-card"><div class="setting-card-heading"><span class="setting-icon">◉</span><div><h2>Cuenta Microsoft</h2><p>Necesaria para iniciar Minecraft Java.</p></div><span class="setting-badge" id="settings-account-state">SIN CONECTAR</span></div><button class="secondary-button" id="settings-login">VINCULAR CUENTA MICROSOFT <span>↗</span></button><button class="secondary-button provider-link" id="settings-discord">VINCULAR DISCORD <span>↗</span></button><small class="setting-note">Microsoft verifica Minecraft Java. Discord queda vinculado al mismo perfil Eclipse.</small></article><article class="setting-card ram-card"><div class="setting-card-heading"><span class="setting-icon">▤</span><div><h2>Memoria para Minecraft</h2><p>Este modpack recomienda al menos 8 GB; deja memoria libre para Windows.</p></div></div><div class="ram-value"><strong id="ram-value">8 GB</strong><span>RECOMENDADO POR EL CREADOR DEL PACK</span></div><input id="ram-slider" type="range" min="2" max="12" step="1" value="8" aria-label="Memoria RAM para Minecraft"><div class="range-labels"><span>2 GB</span><span>12 GB</span></div></article><article class="setting-card"><div class="setting-card-heading"><span class="setting-icon">▧</span><div><h2>Inicio del juego</h2><p>Preferencias al abrir Minecraft.</p></div></div><label class="toggle-row"><span><b>Cerrar launcher al iniciar</b><small>Libera memoria mientras juegas.</small></span><input id="close-launcher" type="checkbox"><i></i></label><label class="select-row"><span><b>Resolución</b><small>Tamaño de la ventana del juego.</small></span><select id="resolution"><option>Automática</option><option>1280 × 720</option><option>1600 × 900</option><option>1920 × 1080</option></select></label></article><article class="setting-card"><div class="setting-card-heading"><span class="setting-icon">↻</span><div><h2>Versiones y archivos</h2><p>El launcher y el modpack se actualizan por separado.</p></div></div><div class="version-line"><span>Versión del launcher</span><b>0.1.0 <em>ACTUAL</em></b></div><div class="version-line"><span>Versión del modpack</span><b id="settings-pack-version">43.3.0</b></div><button class="text-button" id="repair-button" disabled>REPARAR ARCHIVOS <span>→</span></button></article><article class="setting-card shader-card"><div class="setting-card-heading"><span class="setting-icon">✧</span><div><h2>Shaders</h2><p>Elige un aspecto visual para el juego.</p></div><span class="setting-badge">POR CONFIGURAR</span></div><div class="shader-controls"><label class="toggle-row"><span><b>Activar shaders</b><small>Se aplicarán al iniciar Minecraft.</small></span><input id="shader-toggle" type="checkbox" disabled><i></i></label><label class="select-row"><span><b>Paquete</b><small>Elige entre los paquetes incluidos.</small></span><select id="shader-pack" disabled><option>Por definir</option></select></label></div><p class="shader-note">El modpack necesitará incluir un cargador compatible. El paquete de shaders se instala aparte.</p></article></div><div class="settings-footnote"><span>Los ajustes se guardan en esta PC.</span><span>JAVA SE CONFIGURARÁ AUTOMÁTICAMENTE</span></div></section><section class="feature-strip" id="feature-strip">
+      <article><span class="feature-num">01</span><div><h2>Descarga una vez</h2><p>El launcher instala el modpack y sus recursos en tu PC.</p></div><span class="feature-symbol">↓</span></article>
+      <article><span class="feature-num">02</span><div><h2>Actualiza fácil</h2><p>Descarga solo los cambios cuando publiquemos una actualización.</p></div><span class="feature-symbol">↻</span></article>
+      <article><span class="feature-num">03</span><div><h2>Entra a jugar</h2><p>Cuando esté todo listo, el botón cambia a Jugar.</p></div><span class="feature-symbol">→</span></article>
+    </section>
+    <footer id="app-footer"><span>UN PROYECTO PARA JUGAR ENTRE AMIGOS</span><span class="footer-right">ECLIPSE CLIENT <i>◆</i> WINDOWS</span></footer>
+  </main>
+</div>
+<div class="notice-backdrop" id="auth-notice" hidden><section class="notice-card auth-card"><button class="notice-close" id="notice-close" aria-label="Cerrar">×</button><span class="notice-symbol">◉</span><p class="notice-kicker" id="notice-kicker">VERIFICACIÓN DE MINECRAFT</p><h2 id="notice-title">Vincula Microsoft para jugar</h2><p id="notice-copy">Tu cuenta Eclipse sirve para acceder al launcher. Para iniciar Minecraft Java, vincula una cuenta Microsoft con acceso al juego. La contraseña se ingresa en Microsoft, nunca aquí.</p><button class="secondary-button" id="microsoft-link">VINCULAR CUENTA MICROSOFT <span>↗</span></button><p class="auth-feedback" id="auth-feedback" aria-live="polite">El inicio de Microsoft aún no está conectado.</p></section></div><script src="renderer.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

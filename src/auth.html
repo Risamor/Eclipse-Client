@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090d"><title>Cuenta Eclipse Client</title><link rel="stylesheet" href="auth.css"></head>
+<body>
+<div class="auth-bg"></div><main class="auth-layout">
+  <header><img src="assets/eclipse-wordmark.png" alt="Eclipse Client"><span>LAUNCHER PRIVADO</span></header>
+  <section class="auth-card">
+    <div class="auth-emblem"><img src="assets/eclipse-icon-source.png" alt=""></div>
+    <p class="eyebrow" id="mode-kicker">ACCESO AL LAUNCHER</p>
+    <h1 id="mode-title">Inicia sesión</h1>
+    <p class="intro" id="mode-description">Entra con tu cuenta Eclipse para continuar.</p>
+    <div class="tabs"><button id="login-tab" class="active">INICIAR SESIÓN</button><button id="register-tab">CREAR CUENTA</button></div>
+    <form id="account-form" autocomplete="on">
+      <label for="username">USUARIO</label><input id="username" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="Tu nombre de usuario" required>
+      <label for="password">CONTRASEÑA</label><div class="password-wrap"><input id="password" name="password" type="password" minlength="10" autocomplete="current-password" placeholder="Mínimo 10 caracteres" required><button type="button" id="toggle-password" aria-label="Mostrar contraseña">◉</button></div>
+      <div id="confirm-wrap" hidden><label for="confirm-password">CONFIRMAR CONTRASEÑA</label><div class="password-wrap"><input id="confirm-password" name="confirm-password" type="password" minlength="10" autocomplete="new-password" placeholder="Escríbela otra vez"><button type="button" id="toggle-confirm" aria-label="Mostrar contraseña">◉</button></div></div>
+      <button class="submit-button" id="submit-button" type="submit"><span id="submit-label">INICIAR SESIÓN</span><span>↗</span></button>
+    </form>
+    <div class="alt-methods"><p>OTRAS OPCIONES</p><button type="button" class="alt-button" id="microsoft-signin"><span class="microsoft-mark"><i></i><i></i><i></i><i></i></span><span><b>Iniciar sesión con Microsoft</b><small>Para cuentas Microsoft ya vinculadas a Eclipse</small></span><strong>↗</strong></button><button type="button" class="alt-button" id="discord-link"><span class="discord-mark">◉</span><span><b>Vincular Discord</b><small>Primero inicia sesión con tu cuenta Eclipse</small></span><strong>↗</strong></button></div><p class="auth-message" id="auth-message" aria-live="polite">El servicio seguro de cuentas todavía no está conectado. No escribas una contraseña real aquí.</p>
+    <div class="divider"></div>
+    <p class="minecraft-note"><span>✦</span> La cuenta Eclipse abre el launcher. Para jugar Minecraft Java, tendrás que vincular una cuenta Microsoft que tenga acceso al juego.</p>
+  </section>
+  <footer><span>ECLIPSE CLIENT</span><span>UNA CUENTA PARA TU PERFIL DEL LAUNCHER</span></footer>
+</main><script src="auth.js"></script></body></html>
+
+
