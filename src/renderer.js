@@ -10,6 +10,16 @@ const views = {
 };
 const $ = (selector) => document.querySelector(selector);
 const account = { minecraftLinked: false };
+
+(async () => {
+  try {
+    const user = await window.eclipse.auth.getCurrentUser();
+    if (!user) { window.location.replace('auth.html'); return; }
+    $('#account-label').textContent = user.username.toUpperCase();
+  } catch {
+    window.location.replace('auth.html');
+  }
+})();
 function showMinecraftNotice() {
   $('#notice-kicker').textContent = 'VERIFICACIÓN DE MINECRAFT';
   $('#notice-title').textContent = 'Vincula Microsoft para jugar';
@@ -47,6 +57,10 @@ function switchView(view) {
   $('#app-footer').hidden = settings;
   $('#settings-view').hidden = !settings;
 }
+$('#account-logout').addEventListener('click', async () => {
+  $('#account-logout').disabled = true;
+  try { await window.eclipse.auth.logout(); } finally { window.location.replace('auth.html'); }
+});
 $('#settings-open').addEventListener('click', () => switchView($('#settings-view').hidden ? 'settings' : 'home'));
 $('#home-open').addEventListener('click', () => switchView('home'));
 $('#settings-login').addEventListener('click', showMinecraftNotice);
@@ -71,4 +85,6 @@ const resolution = $('#resolution');
 resolution.value = localStorage.getItem('eclipse.resolution') || 'Automática';
 resolution.addEventListener('change', () => localStorage.setItem('eclipse.resolution', resolution.value));
 renderPackState();
+
+
 
