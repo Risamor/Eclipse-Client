@@ -12,6 +12,10 @@ Launcher de Windows para instalar y abrir el cliente de Minecraft del servidor d
 
 El repositorio contiene el código del launcher y sus recursos gráficos. No incluye ni aloja los archivos del modpack. Estos deberán obtenerse mediante una vía autorizada de CurseForge o con permiso de sus autores.
 
+## Sitio web
+
+La página pública está en `website/index.html`. Para desplegarla en Vercel, importa este repositorio, usa **Other** como framework y selecciona `website` como Root Directory. Es un sitio estático y no requiere comando de build.
+
 ## Requisitos
 
 - Windows
