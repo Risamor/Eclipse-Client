@@ -1,5 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 let mode = 'login';
+let busy = false;
+
 function setMode(nextMode) {
   mode = nextMode;
   const isRegister = mode === 'register';
@@ -12,28 +14,58 @@ function setMode(nextMode) {
   $('#confirm-password').required = isRegister;
   $('#password').autocomplete = isRegister ? 'new-password' : 'current-password';
   $('#submit-label').textContent = isRegister ? 'CREAR CUENTA' : 'INICIAR SESIÓN';
-  $('#auth-message').textContent = 'El servicio seguro de cuentas todavía no está conectado. No escribas una contraseña real aquí.';
+  $('#auth-message').textContent = 'Usa tu cuenta Eclipse para entrar al launcher.';
 }
 function toggleVisibility(selector) {
   const input = $(selector);
   input.type = input.type === 'password' ? 'text' : 'password';
 }
+function setBusy(value) {
+  busy = value;
+  $('#submit-button').disabled = value;
+  $('#login-tab').disabled = value;
+  $('#register-tab').disabled = value;
+  $('#submit-label').textContent = value ? 'CONECTANDO…' : (mode === 'register' ? 'CREAR CUENTA' : 'INICIAR SESIÓN');
+}
+
 $('#login-tab').addEventListener('click', () => setMode('login'));
 $('#register-tab').addEventListener('click', () => setMode('register'));
 $('#toggle-password').addEventListener('click', () => toggleVisibility('#password'));
 $('#toggle-confirm').addEventListener('click', () => toggleVisibility('#confirm-password'));
-$('#account-form').addEventListener('submit', (event) => {
+$('#account-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (mode === 'register' && $('#password').value !== $('#confirm-password').value) {
+  if (busy) return;
+  const username = $('#username').value.trim();
+  const password = $('#password').value;
+  if (mode === 'register' && password !== $('#confirm-password').value) {
     $('#auth-message').textContent = 'Las contraseñas no coinciden.';
     return;
   }
-  $('#auth-message').textContent = 'El servicio de cuentas aún no está configurado; no se guardó ningún dato.';
+  setBusy(true);
+  $('#auth-message').textContent = mode === 'register' ? 'Creando tu cuenta Eclipse…' : 'Verificando tu cuenta…';
+  try {
+    if (mode === 'register') await window.eclipse.auth.register({ username, password });
+    else await window.eclipse.auth.login({ username, password });
+    window.location.replace('index.html');
+  } catch (error) {
+    $('#auth-message').textContent = error.message || 'No se pudo conectar con el servicio de cuentas.';
+  } finally {
+    setBusy(false);
+  }
 });
 $('#microsoft-signin').addEventListener('click', () => {
-  $('#auth-message').textContent = 'El acceso con Microsoft se activará cuando configuremos OAuth. Si tu cuenta ya está vinculada, abrirá el mismo perfil Eclipse.';
+  $('#auth-message').textContent = 'Primero inicia sesión con Eclipse. Luego conectaremos Microsoft para vincular tu cuenta y validar Minecraft Java.';
 });
 $('#discord-link').addEventListener('click', () => {
-  $('#auth-message').textContent = 'Primero inicia sesión o crea tu cuenta Eclipse. Luego podrás vincular Discord desde Ajustes, sin crear otro perfil.';
+  $('#auth-message').textContent = 'Primero inicia sesión con Eclipse. La vinculación de Discord se activará después.';
 });
+
+(async () => {
+  try {
+    const user = await window.eclipse.auth.getCurrentUser();
+    if (user) window.location.replace('index.html');
+  } catch (error) {
+    $('#auth-message').textContent = error.message || 'No se pudo conectar con el servicio de cuentas.';
+  }
+})();
 
