@@ -5,16 +5,26 @@ Launcher de Windows para instalar y abrir el cliente de Minecraft del servidor d
 ## Estado
 
 - Interfaz del launcher, inicio de sesión y ajustes visuales implementados como prototipo.
+- Se añadió un backend inicial de cuentas Eclipse para Vercel Functions: registro, inicio de sesión, sesión revocable y consulta del perfil.
+- La base usa PostgreSQL en Neon. El esquema está en `database/schema.sql`; todavía debe crearse la base y ejecutarse ese esquema.
+- El launcher aún no está conectado al backend. Hace falta configurar la URL pública de Vercel y almacenar el token de sesión con `safeStorage` de Electron.
+- Discord y Microsoft todavía no están conectados. Sus credenciales y callbacks deben configurarse antes de habilitar OAuth. Microsoft además debe validar acceso a Minecraft Java.
 - El modpack previsto es **New Game 2 43.3.0**, para **Minecraft 1.20.1 con Forge**. La descarga automática aún no está conectada.
 - La pantalla de shaders está preparada, pero falta confirmar el mod cargador de shaders compatible con esta versión del pack y escoger los shaders.
-- El inicio de sesión de Eclipse, Microsoft y Discord todavía requiere backend y OAuth.
 - Falta configurar la dirección del servidor.
 
 El repositorio contiene el código del launcher y sus recursos gráficos. No incluye ni aloja los archivos del modpack. Estos deberán obtenerse mediante una vía autorizada de CurseForge o con permiso de sus autores.
 
-## Sitio web
+## Desplegar sitio y API en Vercel
 
-La página pública está en `index.html` en la raíz del repositorio. En Vercel, usa **`.`** como Root Directory y **Other** como framework; deja vacíos el comando de build y la carpeta de salida. Así Vercel encuentra la página al entrar a `/`. La carpeta `website/` conserva una copia anterior.
+Importa este repositorio y configura **Root Directory** como `.` (raíz del repositorio), **Framework Preset** como `Other`, sin comando de build y sin carpeta de salida. La página principal está en `index.html` y las funciones están en `api/`, así que ambas quedan bajo la misma raíz.
+
+Crea una base de datos PostgreSQL en Neon, ejecuta `database/schema.sql` en el SQL Editor y configura estas variables privadas en Vercel:
+
+- `DATABASE_URL`: cadena SSL de un usuario de aplicación de Neon con permisos solo sobre las tablas Eclipse (no uses el usuario propietario para la ejecución normal).
+- `RATE_LIMIT_PEPPER`: valor aleatorio largo (mínimo 32 bytes), distinto en cada entorno.
+
+Después del despliegue, los endpoints de cuenta estarán en `/api/auth/register`, `/api/auth/login`, `/api/auth/me` y `/api/auth/logout`. El launcher aún no los llama; no ingreses una contraseña real desde la interfaz actual.
 
 ## Requisitos
 
@@ -35,4 +45,6 @@ npm run build:win
 ```
 
 El instalador se genera en la carpeta `release`.
+
+
 
