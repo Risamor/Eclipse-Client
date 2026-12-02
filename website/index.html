@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Eclipse Client: launcher de Windows para entrar al servidor de Minecraft con tus amigos.">
+  <title>Eclipse Client — Juega con tu grupo</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/Risamor/Eclipse-Client/main/src/assets/eclipse.ico">
+  <style>
+    :root{color-scheme:dark;--bg:#08090d;--panel:#11131a;--line:rgba(211,220,242,.14);--white:#f3f5fa;--muted:#a4a8b5;--silver:#d8deeb;--blue:#9bb5e9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+    .space{position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,6,10,.94),rgba(5,6,10,.67) 55%,rgba(5,6,10,.8)),url('https://raw.githubusercontent.com/Risamor/Eclipse-Client/main/src/assets/eclipse-background.png') center/cover no-repeat;opacity:.72}
+    .space:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg) 100%)}
+    header{height:86px;max-width:1180px;padding:0 26px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand img{display:block;width:190px;height:auto;max-height:54px;object-fit:contain;object-position:left center}.nav{display:flex;align-items:center;gap:28px}.nav a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.08em}.nav a:hover{color:var(--white)}
+    .hero{max-width:1180px;margin:auto;padding:102px 26px 90px;min-height:610px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.22em;font-weight:700}.eyebrow:before{content:"";display:inline-block;width:28px;height:1px;background:var(--blue);vertical-align:middle;margin-right:12px}
+    h1{font-size:clamp(46px,7vw,82px);line-height:.99;letter-spacing:-.055em;margin:22px 0}.shine{background:linear-gradient(100deg,#fff,#a8b9dd 62%,#687998);color:transparent;background-clip:text}.lead{color:#c4c8d2;max-width:540px;font-size:18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 20px}.button{display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--white);font-size:13px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.04)}.button.primary{color:#11131a;background:linear-gradient(120deg,#edf1fa,#aebbd2);border:0}.button:hover{transform:translateY(-1px);filter:brightness(1.08)}.soon{font-size:12px;color:var(--muted)}
+    .emblem{display:flex;justify-content:center;align-items:center;min-height:360px}.emblem img{width:min(100%,390px);filter:drop-shadow(0 15px 55px rgba(125,156,220,.18))}
+    .specs{max-width:1128px;margin:0 auto 72px;padding:0 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.spec{padding:22px;border:1px solid var(--line);border-radius:10px;background:rgba(13,15,21,.78);backdrop-filter:blur(10px)}.spec small{display:block;color:#8f95a4;font-size:10px;letter-spacing:.13em;margin-bottom:7px}.spec strong{font-size:15px;font-weight:600}
+    .about{max-width:1128px;margin:auto;padding:40px 26px 100px}.about h2{font-size:34px;letter-spacing:-.03em;margin:0 0 12px}.about>p{color:var(--muted);max-width:690px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.card{padding:23px;border:1px solid var(--line);border-radius:10px;background:rgba(17,19,26,.8)}.card b{display:block;margin-bottom:8px}.card p{color:var(--muted);font-size:14px;margin:0}
+    footer{border-top:1px solid var(--line);max-width:1180px;margin:auto;padding:25px 26px;display:flex;justify-content:space-between;color:#858b99;font-size:10px;letter-spacing:.15em}
+    @media(max-width:760px){header{height:72px}.brand img{width:155px}.nav{gap:14px}.nav a{font-size:10px}.hero{padding-top:72px;grid-template-columns:1fr;gap:12px;min-height:auto}.emblem{min-height:220px;grid-row:1}.emblem img{width:220px}.hero-copy{grid-row:2}.specs,.cards{grid-template-columns:1fr}.specs{margin-bottom:36px}.about{padding-bottom:65px}footer{gap:10px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="space" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="#inicio" aria-label="Eclipse Client, inicio"><img src="https://raw.githubusercontent.com/Risamor/Eclipse-Client/main/src/assets/eclipse-wordmark.png" alt="Eclipse Client"></a>
+    <nav class="nav"><a href="#proyecto">EL PROYECTO</a><a href="https://github.com/Risamor/Eclipse-Client" target="_blank" rel="noreferrer">GITHUB ↗</a></nav>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">LA AVENTURA TE ESPERA</div>
+        <h1>Un universo<br>por <span class="shine">descubrir.</span></h1>
+        <p class="lead">Eclipse Client es el launcher de Windows que estamos preparando para que el grupo instale lo necesario y entre al servidor de Minecraft desde un mismo lugar.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/Risamor/Eclipse-Client" target="_blank" rel="noreferrer">VER EL PROYECTO <span>↗</span></a><span class="button">LAUNCHER EN DESARROLLO</span></div>
+        <div class="soon">Estamos preparando la instalación del modpack y el inicio del juego.</div>
+      </div>
+      <div class="emblem"><img src="https://raw.githubusercontent.com/Risamor/Eclipse-Client/main/src/assets/eclipse-icon-source.png" alt="Emblema de Eclipse Client"></div>
+    </section>
+    <section class="specs" aria-label="Configuración prevista">
+      <div class="spec"><small>MODPACK PREVISTO</small><strong>New Game 2 · 43.3.0</strong></div>
+      <div class="spec"><small>MINECRAFT</small><strong>1.20.1 · Forge</strong></div>
+      <div class="spec"><small>MEMORIA RECOMENDADA</small><strong>8 GB para el juego</strong></div>
+    </section>
+    <section class="about" id="proyecto">
+      <div class="eyebrow">UN PROYECTO PARA JUGAR JUNTOS</div>
+      <h2>Todo listo para la próxima sesión.</h2>
+      <p>El launcher está en desarrollo. Primero estamos preparando la instalación y actualización del paquete; después conectaremos las cuentas y el acceso al servidor.</p>
+      <div class="cards">
+        <article class="card"><b>Instalación sencilla</b><p>La idea es descargar el cliente del servidor desde Eclipse Client, sin configurar los mods uno por uno.</p></article>
+        <article class="card"><b>Modpack sincronizado</b><p>El grupo usará la misma versión del paquete para evitar diferencias al entrar a jugar.</p></article>
+        <article class="card"><b>Hecho para el grupo</b><p>Un launcher de Windows pensado para jugar juntos en nuestro servidor de amigos.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>ECLIPSE CLIENT</span><span>PROYECTO EN DESARROLLO · WINDOWS</span></footer>
+</body>
+</html>
+
