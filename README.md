@@ -14,7 +14,7 @@ El repositorio contiene el código del launcher y sus recursos gráficos. No inc
 
 ## Sitio web
 
-La página pública está en `website/index.html`. Para desplegarla en Vercel, importa este repositorio, usa **Other** como framework y selecciona `website` como Root Directory. Es un sitio estático y no requiere comando de build.
+La página pública está en `index.html` en la raíz del repositorio. En Vercel, usa **`.`** como Root Directory y **Other** como framework; deja vacíos el comando de build y la carpeta de salida. Así Vercel encuentra la página al entrar a `/`. La carpeta `website/` conserva una copia anterior.
 
 ## Requisitos
 
