@@ -9,13 +9,18 @@ const views = {
   updating: { status: 'Actualizando modpack', tag: 'EN PROGRESO', client: 'Aplicando actualización', label: 'ACTUALIZANDO ' + packState.progress + '%', icon: '↻', hint: 'Actualizando los archivos modificados.', disabled: true }
 };
 const $ = (selector) => document.querySelector(selector);
-const account = { minecraftLinked: false };
+const account = { minecraftLinked: false, discordLinked: false };
 
 (async () => {
   try {
     const user = await window.eclipse.auth.getCurrentUser();
     if (!user) { window.location.replace('auth.html'); return; }
     $('#account-label').textContent = user.username.toUpperCase();
+    account.discordLinked = Boolean(user.discordLinked);
+    if (account.discordLinked) {
+      $('#settings-discord').textContent = 'DISCORD VINCULADO ✓';
+      $('#settings-discord').disabled = true;
+    }
   } catch {
     window.location.replace('auth.html');
   }
@@ -64,7 +69,26 @@ $('#account-logout').addEventListener('click', async () => {
 $('#settings-open').addEventListener('click', () => switchView($('#settings-view').hidden ? 'settings' : 'home'));
 $('#home-open').addEventListener('click', () => switchView('home'));
 $('#settings-login').addEventListener('click', showMinecraftNotice);
-$('#settings-discord').addEventListener('click', showDiscordNotice);
+$('#settings-discord').addEventListener('click', async () => {
+  const button = $('#settings-discord');
+  if (button.disabled) return;
+  button.disabled = true;
+  $('#notice-kicker').textContent = 'VINCULAR DISCORD';
+  $('#notice-title').textContent = 'Autoriza Discord';
+  $('#notice-copy').textContent = 'Se abrirá Discord en tu navegador para confirmar la vinculación con este perfil Eclipse.';
+  $('#microsoft-link').hidden = true;
+  $('#auth-feedback').textContent = 'Esperando confirmación de Discord…';
+  $('#auth-notice').hidden = false;
+  try {
+    await window.eclipse.auth.linkDiscord();
+    account.discordLinked = true;
+    button.textContent = 'DISCORD VINCULADO ✓';
+    $('#auth-feedback').textContent = 'Discord quedó vinculado a tu perfil Eclipse.';
+  } catch (error) {
+    $('#auth-feedback').textContent = error.message || 'No se pudo vincular Discord.';
+    button.disabled = false;
+  }
+});
 $('#notice-close').addEventListener('click', closeNotice);
 $('#auth-notice').addEventListener('click', (event) => { if (event.target.id === 'auth-notice') closeNotice(); });
 $('#microsoft-link').addEventListener('click', () => { $('#auth-feedback').textContent = 'El inicio Microsoft se conectará aquí antes de lanzar Minecraft.'; });
@@ -85,6 +109,8 @@ const resolution = $('#resolution');
 resolution.value = localStorage.getItem('eclipse.resolution') || 'Automática';
 resolution.addEventListener('change', () => localStorage.setItem('eclipse.resolution', resolution.value));
 renderPackState();
+
+
 
 
 
