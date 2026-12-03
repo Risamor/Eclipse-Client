@@ -25,6 +25,8 @@ function setBusy(value) {
   $('#submit-button').disabled = value;
   $('#login-tab').disabled = value;
   $('#register-tab').disabled = value;
+  $('#microsoft-signin').disabled = value;
+  $('#discord-link').disabled = value;
   $('#submit-label').textContent = value ? 'CONECTANDO…' : (mode === 'register' ? 'CREAR CUENTA' : 'INICIAR SESIÓN');
 }
 
@@ -54,10 +56,20 @@ $('#account-form').addEventListener('submit', async (event) => {
   }
 });
 $('#microsoft-signin').addEventListener('click', () => {
-  $('#auth-message').textContent = 'Primero inicia sesión con Eclipse. Luego conectaremos Microsoft para vincular tu cuenta y validar Minecraft Java.';
+  $('#auth-message').textContent = 'El acceso con Microsoft se conectará después, junto con la verificación de Minecraft Java.';
 });
-$('#discord-link').addEventListener('click', () => {
-  $('#auth-message').textContent = 'Primero inicia sesión con Eclipse. La vinculación de Discord se activará después.';
+$('#discord-link').addEventListener('click', async () => {
+  if (busy) return;
+  setBusy(true);
+  $('#auth-message').textContent = 'Abriendo Discord en el navegador…';
+  try {
+    await window.eclipse.auth.discordLogin();
+    window.location.replace('index.html');
+  } catch (error) {
+    $('#auth-message').textContent = error.message || 'No se pudo iniciar sesión con Discord.';
+  } finally {
+    setBusy(false);
+  }
 });
 
 (async () => {
